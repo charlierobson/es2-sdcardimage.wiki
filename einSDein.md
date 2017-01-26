@@ -34,9 +34,18 @@ Einstein boot-up sequence
 * read sd-x status using CMD_INTERFACE_STATUS, return if interface is not ready
 * read BOOT bit, return if not set
 * execute new MCAL, SD_LOAD_DOS_COLD
-  * load the configured DOS binary to high RAM
-  * return DOS entry point in BC
+  * load the configured DOS binary to high RAM @ $E100
+  * return DOS entry point in BC - $FA00
 * page in lower RAM
 * set default drive = 2
 * set SP
 * jump to DOS entry point
+
+*DOS250*
+* is minor hack of DOS 2.05
+* uses disk image in virtual drive 2: as boot disk
+* will auto-execute a program called MENU.COM if present on boot drive
+* executes COM file from SD card if nothing found in current drive
+
+*wish-list*
+* load DOS from image in boot drive
