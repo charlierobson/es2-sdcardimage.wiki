@@ -30,7 +30,7 @@ Einstein boot-up sequence
 * load 512 bytes of boot code into RAM at $8000
 * jump to boot code in RAM
 
-*Boot code*
+*boot code*
 * read sd-x status using CMD_INTERFACE_STATUS, return if interface is not ready
 * read BOOT bit, return if not set
 * execute new MCAL, SD_LOAD_DOS_COLD
@@ -47,5 +47,5 @@ Einstein boot-up sequence
 * will auto-execute a program called MENU.COM if present on boot drive
 * executes COM file from SD card if nothing found in current drive
 
-*wish-list*
+*wish list*
 * load DOS from image in boot drive
